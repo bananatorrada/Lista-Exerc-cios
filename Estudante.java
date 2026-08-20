@@ -2,10 +2,12 @@ import java.util.Scanner;
 public class Estudante {
 
     //ATRIBUTOS DA CLASS
-    private String nomeEstudante;
-    private double[] notas;
+    public String nomeEstudante;
+    public double[] notas;
+    private int tamanho;
     private int cont;
-    private double media;
+    public double media;
+    public double menor;
     //SCANNER QUE SERÁ USADO PARA A LEITURA DAS NOTAS
     Scanner scan = new Scanner(System.in);
 
@@ -13,7 +15,8 @@ public class Estudante {
     public Estudante(){
 
         this.nomeEstudante = "Guilherme Pereira";
-        this.notas = new double[4];
+        this.tamanho = tamanho;
+        this.notas = new double[this.tamanho];
         this.media = 0;
     }
 
@@ -21,7 +24,7 @@ public class Estudante {
     public void insereNotas(double[] notas){
         for (int cont = 0; cont < 5; cont++){
             System.out.printf("Insira o valor da %d° nota: \n", cont+1);
-            this.notas[cont] = Double.parseDouble(scan.next());
+            this.notas[cont] = scan.nextDouble();
             System.out.println("\n");
         }
     }
@@ -32,5 +35,25 @@ public class Estudante {
         }
         this.media = this.media/cont+1;
         System.out.printf("\nA média das notas é %d.\n", this.media);
+    }
+
+    public void getNotas(double[] notas){
+        System.out.printf("\nNOTAS:\n\n");
+        for (int cont = 0; cont < 5; cont++){
+            System.out.printf("%d ", notas);
+        }
+    }
+
+    public void getNome(String nome){
+        System.out.printf("\n%s\n", nome);
+    }
+
+    public void menorNota(double[] notas, double menor){
+        menor = notas[0];
+        for(int cont = 0; cont < 5; cont++){
+            if(notas[cont] < menor){
+                menor = notas[cont];
+            }
+        }
     }
 }
