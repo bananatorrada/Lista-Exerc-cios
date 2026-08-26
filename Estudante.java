@@ -8,6 +8,8 @@ public class Estudante {
     private int cont;
     public double media;
     public double menor;
+    public int[] peso;
+    public int pesoTotal;
     //SCANNER QUE SERÁ USADO PARA A LEITURA DAS NOTAS
     Scanner scan = new Scanner(System.in);
 
@@ -19,14 +21,15 @@ public class Estudante {
         this.notas = new double[this.tamanho];
         this.media = 0;
         cont = 0;
+        this.peso = new int[this.tamanho];
+        this.pesoTotal = 0;
     }
 
     //MÉTODOS
     public void insereNotas(double[] notas){
         for (int cont = 0; cont < 5; cont++){
-            System.out.printf("Insira o valor da %d° nota: \n", cont+1);
+            System.out.printf("\nInsira o valor da %d° nota: ", cont+1);
             this.notas[cont] = scan.nextDouble();
-            System.out.println("\n");
         }
     }
 
@@ -37,6 +40,19 @@ public class Estudante {
         }
         this.media = this.media/tamanho;
         System.out.printf("\nA média das notas é %.2f.", this.media);
+    }
+
+    public void calculaMedia(double[] notas, double media, int[] peso, int pesoTotal){
+        this.media = 0;
+        this.pesoTotal = 0;
+        for(int cont = 0; cont < 5; cont++){
+            System.out.printf("\nInsira o peso da %d° nota: ", cont+1);
+            this.peso[cont] = scan.nextInt();
+            this.pesoTotal = this.pesoTotal + this.peso[cont];
+            this.media = this.media + (this.notas[cont]* this.peso[cont]);
+        }
+        this.media = this.media/this.pesoTotal;
+        System.out.printf("\nA média ponderada das notas é %.2f.\n", this.media);
     }
 
     public void getNotas(double[] notas){
@@ -57,6 +73,6 @@ public class Estudante {
                 menor = notas[cont];
             }
         }
-        System.out.printf("A menor nota é: %.2f", menor);
+        System.out.printf("\nA menor nota é: %.2f", menor);
     }
 }
