@@ -15,9 +15,10 @@ public class Estudante {
     public Estudante(){
 
         this.nomeEstudante = "Guilherme Pereira";
-        this.tamanho = tamanho;
+        this.tamanho = 5;
         this.notas = new double[this.tamanho];
         this.media = 0;
+        cont = 0;
     }
 
     //MÉTODOS
@@ -30,22 +31,23 @@ public class Estudante {
     }
 
     public void calculaMedia(double[] notas, double media){
+        this.media = 0;
         for (int cont = 0; cont < 5; cont++){
             this.media = this.media + this.notas[cont];
         }
-        this.media = this.media/cont+1;
-        System.out.printf("\nA média das notas é %d.\n", this.media);
+        this.media = this.media/tamanho;
+        System.out.printf("\nA média das notas é %.2f.", this.media);
     }
 
     public void getNotas(double[] notas){
-        System.out.printf("\nNOTAS:\n\n");
+        System.out.printf("\nNOTAS:\n");
         for (int cont = 0; cont < 5; cont++){
-            System.out.printf("%d ", notas);
+            System.out.printf("%.2f ", notas[cont]);
         }
     }
 
     public void getNome(String nome){
-        System.out.printf("\n%s\n", nome);
+        System.out.printf("\nNOME DO ALUNO: %s\n", nome);
     }
 
     public void menorNota(double[] notas, double menor){
@@ -55,5 +57,6 @@ public class Estudante {
                 menor = notas[cont];
             }
         }
+        System.out.printf("A menor nota é: %.2f", menor);
     }
 }
