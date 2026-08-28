@@ -75,4 +75,37 @@ public class Estudante {
         }
         System.out.printf("\nA menor nota é: %.2f", menor);
     }
+
+    public Estudante[] alunosAprovados(Estudante[] estudantes) {
+        int quantidadeAprovados = 0;
+        for (Estudante estudante : estudantes) {
+            if (estudante.media >= 6.0) {
+                quantidadeAprovados++;
+            }
+        }
+        if (quantidadeAprovados == 0) {
+            System.out.println("Nenhum estudante foi aprovado.");
+            return null;
+        }
+        Estudante[] aprovados = new Estudante[quantidadeAprovados];
+        int posicao = 0;
+        for (Estudante estudante : estudantes) {
+            if (estudante.media >= 6.0) {
+                aprovados[posicao] = estudante;
+                posicao++;
+            }
+        }
+        System.out.println("Estudantes aprovados:");
+
+        for (Estudante estudante : aprovados) {
+            System.out.printf(
+                    "%s - Média: %.2f%n",
+                    estudante.nomeEstudante,
+                    estudante.media
+            );
+        }
+
+        return aprovados;
+    }
+
 }

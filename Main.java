@@ -1,20 +1,16 @@
 public class Main {
     public static void main(String[] args) {
 
-        Estudante estudante = new Estudante();
-        String nomeEstudante = estudante.nomeEstudante;
-        double[] notasEstudante = estudante.notas;
-        double mediaEstudante = estudante.media;
-        double menorEstudante = estudante.menor;
-        int[] pesoNotas = estudante.peso;
-        int pesoNotasTotal = estudante.pesoTotal;
+        Estudante estudante1 = new Estudante();
+        Estudante estudante2 = new Estudante();
+        Estudante estudante3 = new Estudante();
 
+        Estudante[] estudantes = {
+                estudante1,
+                estudante2,
+                estudante3
+        };
 
-        estudante.insereNotas(notasEstudante);
-        estudante.calculaMedia(notasEstudante, mediaEstudante);
-        estudante.calculaMedia(notasEstudante, mediaEstudante, pesoNotas, pesoNotasTotal);
-        estudante.getNotas(notasEstudante);
-        estudante.getNome(nomeEstudante);
-        estudante.menorNota(notasEstudante, menorEstudante);
+        estudante1.alunosAprovados(estudantes);
     }
 }
